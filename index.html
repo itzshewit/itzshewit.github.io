@@ -3,30 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Field Notes — Shewit Gebreegziabher</title>
+    <title>Shewit Gebreegziabher — Education Systems That Survive Reality</title>
+    <meta name="description" content="Computer Science student in Addis Ababa building education technology, AI tutoring systems, and learning tools designed for infrastructure-constrained environments.">
+    <meta property="og:title" content="Shewit Gebreegziabher">
+    <meta property="og:description" content="Building education systems that don't collapse when WiFi does.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://itzshewit.github.io/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --color-bg-primary: #0a0e1a;
-            --color-bg-secondary: #0f1419;
-            --color-bg-elevated: #1a1f2e;
-            --color-bg-card: #141824;
-            --color-text-primary: #f8fafc;
-            --color-text-secondary: #cbd5e1;
-            --color-text-muted: #94a3b8;
-            --color-accent: #38bdf8;
-            --color-accent-hover: #0ea5e9;
-            --color-accent-light: #7dd3fc;
-            --color-success: #10b981;
-            --color-warning: #f59e0b;
-            --color-border: rgba(148, 163, 184, 0.15);
-            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
-            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
-            --shadow-accent: 0 4px 20px rgba(59, 130, 246, 0.25);
+            --paper: #faf8f4;
+            --paper-deep: #f1ede4;
+            --ink: #17150f;
+            --ink-soft: #3d3a32;
+            --muted: #7a7466;
+            --line: #ddd7c9;
+            --accent: #2743c7;
+            --accent-soft: #eef0fb;
+            --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -35,1052 +34,899 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: var(--font-family);
-            background: var(--color-bg-primary);
-            color: var(--color-text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            transition: background-color 1s ease;
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        body.deep-scroll {
-            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        ::selection {
+            background: var(--accent);
+            color: var(--paper);
         }
 
-        .container {
-            max-width: 1000px;
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 28px;
         }
 
+        /* ---------- Progress bar ---------- */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background: var(--accent);
+            z-index: 200;
+        }
+
+        /* ---------- Navigation ---------- */
         nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--color-border);
-            z-index: 1000;
-            padding: 16px 0;
-            transform: translateY(0);
-            transition: transform 0.3s ease, opacity 0.3s ease;
+            inset: 0 0 auto 0;
+            z-index: 100;
+            background: rgba(250, 248, 244, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
         }
 
-        nav.nav-hidden {
-            transform: translateY(-100%);
+        nav.scrolled {
+            border-bottom-color: var(--line);
         }
 
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--color-accent), #0ea5e9);
-            z-index: 1001;
-            transition: width 0.1s ease;
-        }
-
-        nav .container {
+        nav .wrap {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
+            height: 68px;
         }
 
-        nav .logo {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--color-accent);
-            letter-spacing: 0.5px;
+        .brand {
+            font-family: var(--serif);
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
         }
 
-        .profile-section {
+        .brand em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .nav-links {
             display: flex;
-            align-items: center;
-            gap: 48px;
-            margin-top: 32px;
-        }
-
-        .profile-image {
-            width: 200px;
-            height: 200px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 3px solid var(--color-accent);
-            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
-            transition: all var(--transition-normal);
-        }
-
-        .profile-image:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(56, 189, 248, 0.3);
-        }
-
-        .profile-content {
-            flex: 1;
-        }
-
-        @media (max-width: 768px) {
-            .profile-section {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .profile-image {
-                width: 160px;
-                height: 160px;
-            }
-        }
-
-        .code-accent {
-            color: var(--color-accent);
-            font-family: 'Courier New', monospace;
-            font-weight: 600;
-        }
-
-        .tech-border {
-            border-left: 3px solid var(--color-accent);
-            padding-left: 24px;
-            margin: 24px 0;
-        }
-
-        nav .logo {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--color-accent);
-        }
-
-        nav ul {
-            display: flex;
-            gap: 32px;
+            gap: 34px;
             list-style: none;
         }
 
-        nav a {
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
+        .nav-links a {
+            font-size: 13.5px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--ink-soft);
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.2s ease;
         }
 
-        nav a:hover {
-            color: var(--color-accent);
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transition: width 0.3s var(--ease);
         }
 
-        section {
-            padding: 80px 0;
-            min-height: 100vh;
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--ink);
+        }
+
+        .nav-links a.active::after,
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 16px;
+            height: 1.5px;
+            background: var(--ink);
+            transition: transform 0.3s var(--ease), opacity 0.2s ease;
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: translateY(6.5px) rotate(45deg);
+        }
+
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.open span:nth-child(3) {
+            transform: translateY(-6.5px) rotate(-45deg);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            min-height: 100svh;
             display: flex;
             align-items: center;
-            opacity: 0;
-            transform: translateY(60px);
-            transition: opacity 1s ease, transform 1s ease;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
         }
 
-        section.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 55vw;
+            height: 55vw;
+            max-width: 700px;
+            max-height: 700px;
+            background: radial-gradient(circle at center, rgba(39, 67, 199, 0.07) 0%, transparent 65%);
+            pointer-events: none;
         }
 
-        section:first-of-type {
-            margin-top: 60px;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 64px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
         }
 
         h1 {
-            font-size: 56px;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            background: linear-gradient(135deg, var(--color-text-primary), var(--color-accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(42px, 6.2vw, 76px);
+            line-height: 1.06;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
         }
 
-        h2 {
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 48px;
-            color: var(--color-text-primary);
+        h1 .accent {
+            font-style: italic;
+            color: var(--accent);
         }
 
-        h3 {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--color-text-primary);
+        .hero-sub {
+            font-size: 17px;
+            color: var(--ink-soft);
+            max-width: 520px;
+            margin-bottom: 40px;
         }
 
-        h4 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--color-accent);
-        }
-
-        p {
-            font-size: 16px;
-            color: var(--color-text-secondary);
-            margin-bottom: 16px;
-        }
-
-        .tagline {
-            font-size: 24px;
-            color: var(--color-accent);
-            font-weight: 500;
-            margin-bottom: 32px;
-        }
-
-        .intro-text {
-            font-size: 18px;
-            line-height: 1.8;
-            max-width: 800px;
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 14px 32px;
-            background: var(--color-accent);
-            color: var(--color-bg-primary);
-            text-decoration: none;
-            border-radius: 8px;
+            font-size: 14px;
             font-weight: 600;
-            transition: all var(--transition-normal);
-            border: none;
+            padding: 13px 26px;
+            border-radius: 999px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: var(--paper);
             cursor: pointer;
-            font-size: 16px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.6s;
+            transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
 
         .btn:hover {
-            background: var(--color-accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+            background: var(--accent);
+            border-color: var(--accent);
         }
 
-        .btn:hover::before {
-            transform: translateX(100%);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        .btn-secondary {
+        .btn-ghost {
             background: transparent;
-            color: var(--color-accent);
-            border: 2px solid var(--color-accent);
-            margin-left: 16px;
+            color: var(--ink);
         }
 
-        .btn-secondary:hover {
-            background: rgba(56, 189, 248, 0.1);
+        .btn-ghost:hover {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
         }
 
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            border-top: 1px solid var(--line);
+            padding-top: 32px;
+        }
+
+        .stat .num {
+            font-family: var(--serif);
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .stat .label {
+            font-size: 12.5px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .portrait-frame {
+            position: relative;
+            justify-self: end;
+        }
+
+        .portrait-frame::before {
+            content: '';
+            position: absolute;
+            inset: -14px 14px 14px -14px;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            opacity: 0.35;
+        }
+
+        .portrait {
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            filter: grayscale(15%) contrast(1.02);
+        }
+
+        .portrait-caption {
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* ---------- Section base ---------- */
+        section {
+            padding: 110px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 64px;
+            flex-wrap: wrap;
+        }
+
+        .section-index {
+            font-family: var(--serif);
+            font-size: 15px;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+        }
+
+        .section-note {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 300px;
+            text-align: right;
+        }
+
+        /* ---------- Reveal animation ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ---------- About ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: start;
+        }
+
+        .about-body p {
+            font-size: 16.5px;
+            color: var(--ink-soft);
+            margin-bottom: 22px;
+        }
+
+        .about-body p:first-of-type::first-letter {
+            font-family: var(--serif);
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.85;
+            padding: 6px 12px 0 0;
+            color: var(--ink);
+        }
+
+        .pullquote {
+            border-left: 2px solid var(--accent);
+            padding: 8px 0 8px 24px;
+            margin-top: 40px;
+        }
+
+        .pullquote p {
+            font-family: var(--serif);
+            font-size: 21px;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            font-style: italic;
+        }
+
+        .recognition {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+
+        .recognition li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+        }
+
+        .recognition .when {
+            font-size: 13px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* ---------- Skills ---------- */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-            margin-top: 32px;
-        }
-
-        .skill-card {
-            background: var(--color-bg-card);
-            padding: 28px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
             border-radius: 12px;
-            border: 1px solid var(--color-border);
-            transition: all var(--transition-normal);
-            position: relative;
             overflow: hidden;
         }
 
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform var(--transition-normal);
+        .skill-card {
+            background: var(--paper);
+            padding: 40px 36px;
         }
 
-        .skill-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--color-accent);
-            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
-        }
-
-        .skill-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .skill-card h4 {
-            margin-bottom: 16px;
+        .skill-card h3 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 21px;
+            margin-bottom: 22px;
+            letter-spacing: -0.01em;
         }
 
         .skill-card ul {
             list-style: none;
-            padding: 0;
         }
 
         .skill-card li {
-            color: var(--color-text-secondary);
-            padding: 6px 0;
-            font-size: 14px;
-        }
-
-        .skill-card li:before {
-            content: "▹";
-            color: var(--color-accent);
-            margin-right: 8px;
-        }
-
-        .projects-grid {
-            display: grid;
-            gap: 48px;
-            margin-top: 32px;
-        }
-
-        .project-card {
-            background: var(--color-bg-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--color-border);
-            transition: all var(--transition-normal);
+            font-size: 14.5px;
+            color: var(--ink-soft);
+            padding: 7px 0 7px 20px;
             position: relative;
+            border-bottom: 1px dashed var(--line);
         }
 
-        .project-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 12px;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--color-accent), transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity var(--transition-normal);
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 32px rgba(56, 189, 248, 0.15);
-            border-color: transparent;
-        }
-
-        .project-card:hover::after {
-            opacity: 1;
-        }
-
-        .project-content {
-            padding: 32px;
-        }
-
-        .project-meta {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 16px;
-            margin-bottom: 16px;
-        }
-
-        .tag {
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--color-accent);
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 32px;
-            border-left: 2px solid var(--color-border);
-            margin-top: 32px;
-        }
-
-        .timeline-item {
-            margin-bottom: 48px;
-            position: relative;
-        }
-
-        .timeline-item:before {
-            content: "";
-            position: absolute;
-            left: -38px;
-            top: 0;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--color-accent);
-            border: 3px solid var(--color-bg-primary);
-        }
-
-        .content-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 24px;
-        }
-
-        .content-list li {
-            padding: 16px 0;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .content-list li:last-child {
+        .skill-card li:last-child {
             border-bottom: none;
         }
 
+        .skill-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.5;
+        }
+
+        /* ---------- Projects ---------- */
+        .projects {
+            background: var(--paper-deep);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 40px;
+            padding: 64px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .project:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .project-num {
+            font-family: var(--serif);
+            font-size: 15px;
+            color: var(--muted);
+            font-style: italic;
+            padding-top: 8px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .project h3 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(24px, 3vw, 32px);
+            letter-spacing: -0.015em;
+            margin-bottom: 20px;
+        }
+
+        .project-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .project-body p {
+            font-size: 15px;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+
+        .project-body strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .project-meta {
+            font-size: 12.5px;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .project-note {
+            margin-top: 28px;
+            padding: 20px 24px;
+            background: var(--paper);
+            border-left: 2px solid var(--ink);
+            border-radius: 0 8px 8px 0;
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Teaching ---------- */
+        .teach-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: start;
+        }
+
+        .teach-intro p {
+            font-size: 16.5px;
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+        }
+
+        .teach-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+
+        .teach-list li {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .teach-list h4 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 19px;
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+        }
+
+        .teach-list p {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        .focus-areas {
+            margin-top: 48px;
+        }
+
+        .focus-areas h3 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 22px;
+            margin-bottom: 24px;
+        }
+
+        .focus-areas ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 40px;
+        }
+
+        .focus-areas li {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .focus-areas li strong {
+            color: var(--ink);
+        }
+
+        .focus-areas li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ---------- Vision ---------- */
         .vision-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 32px;
-            margin-top: 32px;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 64px;
         }
 
         .vision-card {
-            background: var(--color-bg-secondary);
-            padding: 32px;
-            border-radius: 8px;
-            border-left: 4px solid var(--color-accent);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 36px 32px;
+            background: var(--paper);
         }
 
-        .contact-section {
+        .vision-card h3 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 20px;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .vision-card ul {
+            list-style: none;
+        }
+
+        .vision-card li {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+            padding: 10px 0 10px 24px;
+            position: relative;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .vision-card li:last-child {
+            border-bottom: none;
+        }
+
+        .vision-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .principles {
+            max-width: 760px;
+        }
+
+        .principles p {
+            font-size: 16.5px;
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+        }
+
+        .principles p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ---------- Contact ---------- */
+        .contact {
+            background: var(--ink);
+            color: var(--paper);
             text-align: center;
+        }
+
+        .contact .eyebrow {
+            color: #8fa2ff;
+        }
+
+        .contact .eyebrow::before {
+            background: #8fa2ff;
+        }
+
+        .contact h2 {
+            color: var(--paper);
+            max-width: 640px;
+            margin: 0 auto 24px;
+        }
+
+        .contact .lede {
+            font-size: 17px;
+            color: rgba(250, 248, 244, 0.65);
+            max-width: 560px;
+            margin: 0 auto 48px;
         }
 
         .contact-links {
             display: flex;
+            gap: 14px;
             justify-content: center;
-            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
+        }
+
+        .contact .btn {
+            background: var(--paper);
+            color: var(--ink);
+            border-color: var(--paper);
+        }
+
+        .contact .btn:hover {
+            background: #8fa2ff;
+            border-color: #8fa2ff;
+            color: var(--ink);
+        }
+
+        .contact .btn-ghost {
+            background: transparent;
+            color: var(--paper);
+            border-color: rgba(250, 248, 244, 0.3);
+        }
+
+        .contact .btn-ghost:hover {
+            background: var(--paper);
+            color: var(--ink);
+            border-color: var(--paper);
+        }
+
+        .contact-details {
+            font-size: 14px;
+            color: rgba(250, 248, 244, 0.55);
+            line-height: 2;
+        }
+
+        .contact-details a {
+            color: rgba(250, 248, 244, 0.85);
+            border-bottom: 1px solid rgba(250, 248, 244, 0.25);
+            transition: border-color 0.2s ease;
+        }
+
+        .contact-details a:hover {
+            border-color: var(--paper);
+        }
+
+        .contact-open {
             margin-top: 32px;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            color: rgba(250, 248, 244, 0.4);
+            text-transform: uppercase;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        footer {
-            text-align: center;
-            padding: 32px 0;
-            color: var(--color-text-muted);
-            font-size: 14px;
-            border-top: 1px solid var(--color-border);
+        footer p {
+            font-size: 13px;
+            color: var(--muted);
         }
 
-        .mobile-menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-            cursor: pointer;
-            padding: 8px;
+        footer .top-link {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            transition: color 0.2s ease;
         }
 
-        .mobile-menu-toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--color-text-primary);
-            transition: all var(--transition-fast);
+        footer .top-link:hover {
+            color: var(--accent);
         }
 
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 36px;
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
             }
 
-            h2 {
-                font-size: 28px;
+            .portrait-frame {
+                justify-self: start;
             }
 
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--color-bg-secondary);
-                flex-direction: column;
-                gap: 0;
-                border-bottom: 1px solid var(--color-border);
-                box-shadow: var(--shadow-lg);
+            .about-grid,
+            .teach-grid,
+            .vision-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
             }
 
-            nav ul.mobile-active {
-                display: flex;
-            }
-
-            nav ul li {
-                border-bottom: 1px solid var(--color-border);
-            }
-
-            nav ul li:last-child {
-                border-bottom: none;
-            }
-
-            nav ul li a {
-                display: block;
-                padding: 16px 24px;
-            }
-
-            .mobile-menu-toggle {
-                display: flex;
+            .project-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
             }
 
             .skills-grid {
                 grid-template-columns: 1fr;
             }
 
-            section {
-                min-height: auto;
-                padding: 60px 0;
+            .focus-areas ul {
+                grid-template-columns: 1fr;
             }
 
-            .profile-section {
-                gap: 24px;
+            .section-note {
+                text-align: left;
             }
+        }
 
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .btn-secondary {
-                margin-left: 0;
-                margin-top: 12px;
-            }
-
-            .contact-links {
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
                 flex-direction: column;
+                gap: 0;
+                background: var(--paper);
+                border-bottom: 1px solid var(--line);
+                padding: 12px 28px 20px;
+                transform: translateY(-8px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.25s var(--ease);
             }
 
-            .mindset-panel,
-            .versions-panel,
-            .reality-toggle {
-                display: none;
+            .nav-links.open {
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
             }
-        }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateX(-50%) translateY(0);
+            .nav-links li {
+                border-bottom: 1px solid var(--line);
             }
-            40% {
-                transform: translateX(-50%) translateY(-10px);
+
+            .nav-links li:last-child {
+                border-bottom: none;
             }
-            60% {
-                transform: translateX(-50%) translateY(-5px);
+
+            .nav-links a {
+                display: block;
+                padding: 14px 0;
+                font-size: 15px;
             }
-        }
 
-        .highlight {
-            color: var(--color-accent);
-            font-weight: 600;
-        }
-
-        .floating-context {
-            position: fixed;
-            pointer-events: none;
-            font-size: 14px;
-            color: rgba(56, 189, 248, 0.15);
-            font-weight: 600;
-            z-index: 1;
-            transition: opacity 0.5s ease;
-        }
-
-        .thought-trail {
-            text-align: center;
-            font-size: 18px;
-            font-style: italic;
-            color: rgba(56, 189, 248, 0.6);
-            padding: 60px 0;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .thought-trail.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .focus-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 23, 42, 0.95);
-            z-index: 999;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.5s ease;
-        }
-
-        .focus-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .project-card.focused {
-            position: relative;
-            z-index: 1000;
-            transform: scale(1.05);
-        }
-
-        .animate-text {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .animate-text.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .parallax-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.03), transparent 50%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .mindset-panel {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            background: var(--color-bg-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 20px;
-            z-index: 999;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            max-width: 250px;
-        }
-
-        .reality-toggle {
-            position: fixed;
-            top: 100px;
-            right: 40px;
-            z-index: 999;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .reality-toggle.visible {
-            opacity: 1;
-        }
-
-        .reality-checkbox {
-            display: none;
-        }
-
-        .reality-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            font-size: 12px;
-            color: var(--color-text-muted);
-            padding: 8px 12px;
-            background: var(--color-bg-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .reality-label:hover {
-            color: var(--color-accent);
-            border-color: var(--color-accent);
-        }
-
-        .reality-switch {
-            width: 32px;
-            height: 16px;
-            background: var(--color-bg-elevated);
-            border-radius: 8px;
-            position: relative;
-            transition: background 0.3s ease;
-        }
-
-        .reality-switch::after {
-            content: '';
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background: var(--color-text-muted);
-            border-radius: 50%;
-            top: 2px;
-            left: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .reality-checkbox:checked + .reality-label .reality-switch {
-            background: var(--color-accent);
-        }
-
-        .reality-checkbox:checked + .reality-label .reality-switch::after {
-            left: 18px;
-            background: var(--color-bg-primary);
-        }
-
-        .reality-content {
-            display: none;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px dashed var(--color-border);
-            font-size: 14px;
-            color: var(--color-text-muted);
-            font-style: italic;
-        }
-
-        .reality-checkbox:checked ~ .project-content .reality-content {
-            display: block;
-        }
-
-        .signals-layer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 12px 24px;
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid var(--color-border);
-            z-index: 998;
-            opacity: 0;
-            transform: translateY(100%);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            display: flex;
-            gap: 24px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .signals-layer.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .signal-badge {
-            font-size: 11px;
-            color: var(--color-text-muted);
-            padding: 4px 12px;
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            border-radius: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .time-unlock {
-            opacity: 0;
-            transition: opacity 2s ease;
-            padding: 80px 0;
-        }
-
-        .time-unlock.unlocked {
-            opacity: 1;
-        }
-
-        .decision-trail {
-            background: var(--color-bg-elevated);
-            padding: 32px;
-            border-radius: 8px;
-            margin-top: 24px;
-            border-left: 3px solid var(--color-accent);
-        }
-
-        .decision-item {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .decision-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .decision-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            color: var(--color-accent);
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .silent-recommendations {
-            margin-top: 48px;
-            padding: 48px 32px;
-            background: var(--color-bg-elevated);
-            border-radius: 8px;
-        }
-
-        .recommendation-item {
-            padding: 24px 0;
-            border-bottom: 1px solid var(--color-border);
-            font-size: 16px;
-            color: var(--color-text-secondary);
-            font-style: italic;
-        }
-
-        .recommendation-item:last-child {
-            border-bottom: none;
-        }
-
-        .breathing-space {
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0.3;
-        }
-
-        .breathing-space::after {
-            content: '◆';
-            font-size: 12px;
-            color: var(--color-accent);
-        }
-
-        .versions-panel {
-            position: fixed;
-            bottom: 120px;
-            right: 40px;
-            background: var(--color-bg-secondary);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 20px;
-            z-index: 999;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            max-width: 200px;
-        }
-
-        .versions-panel.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .version-item {
-            padding: 8px 0;
-            font-size: 13px;
-            color: var(--color-text-secondary);
-            border-left: 2px solid transparent;
-            padding-left: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .version-item.active {
-            border-left-color: var(--color-accent);
-            color: var(--color-accent);
-        }
-
-        .closing-thought {
-            text-align: center;
-            padding: 120px 0 60px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .closing-thought p {
-            font-size: 20px;
-            line-height: 1.8;
-            color: var(--color-text-primary);
-            margin-bottom: 32px;
-        }
-
-        .quiet-contact {
-            text-align: center;
-            padding: 40px 0 60px;
-            font-size: 14px;
-            color: var(--color-text-muted);
-        }
-
-        .concept-name {
-            font-size: 14px;
-            color: var(--color-text-muted);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .depth-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease;
-        }
-
-        .depth-content.revealed {
-            max-height: 500px;
-        }
-
-        .hover-note {
-            position: absolute;
-            background: var(--color-bg-elevated);
-            padding: 12px 16px;
-            border-radius: 6px;
-            font-size: 13px;
-            color: var(--color-text-secondary);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-            z-index: 100;
-            max-width: 250px;
-            border: 1px solid var(--color-border);
-        }
-
-        .hover-trigger:hover .hover-note {
-            opacity: 1;
-        }
-
-        .hover-trigger {
-            position: relative;
-            cursor: help;
-            border-bottom: 1px dashed var(--color-accent);
-        }
-
-        .mindset-panel.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .mindset-toggle {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .mindset-btn {
-            padding: 6px 12px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid var(--color-accent);
-            color: var(--color-accent);
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .mindset-btn:hover, .mindset-btn.active {
-            background: var(--color-accent);
-            color: var(--color-bg-primary);
-        }
-
-        .mindset-content {
-            margin-top: 12px;
-            font-size: 13px;
-            color: var(--color-text-secondary);
-            line-height: 1.5;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .floating-keyword {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .scroll-indicator.visible {
-            opacity: 1;
-        }
-
-        .accessibility-skip {
-            position: absolute;
-            top: -40px;
-            left: 0;
-            background: var(--color-accent);
-            color: white;
-            padding: 8px 16px;
-            text-decoration: none;
-            border-radius: 4px;
-            z-index: 9999;
-            transition: top var(--transition-fast);
-        }
-
-        .accessibility-skip:focus {
-            top: 8px;
-        }
-
-        .tag {
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--color-accent);
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 500;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            transition: all var(--transition-fast);
-        }
-
-        .tag:hover {
-            background: rgba(56, 189, 248, 0.15);
-            border-color: var(--color-accent);
-        }
-
-        .vision-card {
-            background: var(--color-bg-card);
-            padding: 32px;
-            border-radius: 12px;
-            border-left: 4px solid var(--color-accent);
-            transition: all var(--transition-normal);
-        }
-
-        .vision-card:hover {
-            transform: translateX(4px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .timeline-item {
-            margin-bottom: 48px;
-            position: relative;
-            transition: all var(--transition-normal);
-        }
-
-        .timeline-item:hover {
-            transform: translateX(8px);
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-stats {
+                gap: 32px;
+                flex-wrap: wrap;
+            }
+
+            .project {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1088,91 +934,132 @@
             *::before,
             *::after {
                 animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
-        }
 
-        .loading-state {
-            opacity: 0;
-            animation: fadeIn 0.6s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            to {
+            .reveal {
                 opacity: 1;
+                transform: none;
             }
         }
     </style>
 </head>
 <body>
-    <a href="#main-content" class="accessibility-skip">Skip to main content</a>
-    <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Page scroll progress"></div>
-    
-    <div class="floating-context floating-keyword" style="top: 15%; left: 10%;">AI</div>
-    <div class="floating-context floating-keyword" style="top: 30%; right: 8%; animation-delay: 1s;">Education</div>
-    <div class="floating-context floating-keyword" style="top: 50%; left: 5%; animation-delay: 2s;">Innovation</div>
-    <div class="floating-context floating-keyword" style="top: 70%; right: 12%; animation-delay: 1.5s;">Impact</div>
-    <div class="floating-context floating-keyword" style="top: 85%; left: 15%; animation-delay: 0.5s;">Learning</div>
+    <div class="progress" id="progressBar"></div>
 
-    <nav role="navigation" aria-label="Main navigation">
-        <div class="container">
-            <div class="logo">
-                <div class="concept-name">Field Notes</div>
-                <div style="font-size: 11px; color: var(--color-text-muted); margin-top: 2px;">Work in Motion</div>
-            </div>
-            <div class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" role="button" tabindex="0">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul id="navMenu">
-                <li><a href="#home">Home</a></li>
+    <nav id="nav">
+        <div class="wrap">
+            <a href="#top" class="brand">Shewit <em>Gebreegziabher</em></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#content">Content</a></li>
+                <li><a href="#teaching">Teaching</a></li>
                 <li><a href="#vision">Vision</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <section id="home">
-        <div class="parallax-bg"></div>
-        <div class="container" id="main-content">
-            <div class="tagline animate-text"><span class="code-accent">// </span>Turns out calculus worked fine in a tent</div>
-            <h1 class="animate-text" style="transition-delay: 0.2s;">Shewit Gebreegziabher<br><span style="font-size: 32px; font-weight: 500; color: var(--color-text-secondary);">Building education systems that don't collapse when WiFi does</span></h1>
-            <div class="profile-section animate-text" style="transition-delay: 0.4s;">
-                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/74db49a2-b739-490c-935b-f95154814f81" alt="Shewit Gebreegziabher" class="profile-image">
-                <div class="profile-content">
-                    <p class="intro-text">
-                        Computer Science student in Addis Ababa. 2021 hit different—sitting in displacement housing doing derivatives while friends who'd crushed national math competitions watched three years of university evaporate because nobody planned for "what if everything just stops." The derivative of x² is still 2x whether you're in a climate-controlled library or using your phone's flashlight to see your notebook. That broke something in me. Or fixed it. Now I only build things that work when infrastructure fails, when power's unstable, when internet's a luxury. AI tutors that refuse to just give you the answer because dependency isn't learning. Lesson plans that go stupidly deep on three concepts instead of skimming thirty because I'm tired of watching people "complete" courses and remember nothing two weeks later. Trying to figure out what actually causes understanding to stick versus what just feels productive in the moment.
-                    </p>
-                    <div style="margin-top: 24px;">
-                        <a href="#projects" class="btn">View Projects</a>
-                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    <header class="hero" id="top">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow reveal">Computer Science · Addis Ababa</span>
+                <h1 class="reveal">Building education systems that don't collapse <span class="accent">when WiFi does.</span></h1>
+                <p class="hero-sub reveal">
+                    I'm a computer science student working at the intersection of AI, pedagogy, and infrastructure-constrained learning environments — designing tools that teach for understanding, not engagement.
+                </p>
+                <div class="hero-actions reveal">
+                    <a href="#projects" class="btn">View Projects</a>
+                    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+                </div>
+                <div class="hero-stats reveal">
+                    <div class="stat">
+                        <div class="num">3rd</div>
+                        <div class="label">National Math Olympiad</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">Dean's List</div>
+                        <div class="label">Multiple Semesters</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">2021</div>
+                        <div class="label">The Year Everything Changed</div>
                     </div>
                 </div>
             </div>
+            <div class="portrait-frame reveal">
+                <img class="portrait" src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/74db49a2-b739-490c-935b-f95154814f81" alt="Portrait of Shewit Gebreegziabher">
+                <p class="portrait-caption">Shewit Gebreegziabher — Addis Ababa, Ethiopia</p>
+            </div>
         </div>
-        <div class="scroll-indicator" id="scrollHint">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 5v14M5 12l7 7 7-7"/>
-            </svg>
+    </header>
+
+    <section id="about">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">01 —</span>
+                    <h2>Field Notes</h2>
+                </div>
+                <p class="section-note">Why I build what I build, and what 2021 taught me about systems that have to work anyway.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-body">
+                    <p>
+                        In 2021 I was displaced. Sitting in temporary housing, doing derivatives on a phone flashlight while friends who had won national mathematics competitions watched three years of university evaporate — not because they failed, but because nobody had planned for "what if everything just stops."
+                    </p>
+                    <p>
+                        The derivative of x² is still 2x whether you're in a climate-controlled library or reading by torchlight. That realization broke something in me — or fixed it. Since then, I only build things that keep working when infrastructure fails, when power is unstable, when the internet is a luxury rather than a given.
+                    </p>
+                    <p>
+                        That means AI tutors that refuse to hand over answers, because dependency isn't learning. Lesson plans that go deep on three concepts instead of skimming thirty, because I've watched people "complete" courses and remember nothing two weeks later. I'm still figuring out what actually causes understanding to stick versus what merely feels productive.
+                    </p>
+                    <div class="pullquote">
+                        <p>"Slow understanding isn't a bug. Sometimes it's the only kind that lasts."</p>
+                    </div>
+                </div>
+                <div>
+                    <ul class="recognition reveal">
+                        <li>
+                            <span>3rd Place — National Mathematics Olympiad, Ethiopia</span>
+                            <span class="when">National</span>
+                        </li>
+                        <li>
+                            <span>Dean's List — multiple semesters</span>
+                            <span class="when">University</span>
+                        </li>
+                        <li>
+                            <span>Problem decomposition under resource constraints</span>
+                            <span class="when">Practice</span>
+                        </li>
+                        <li>
+                            <span>Pedagogical architecture for transfer, not retention</span>
+                            <span class="when">Method</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
-    </section>        
-            <div class="thought-trail">
-            <p>"Slow understanding isn't a bug. Sometimes it's the only kind that lasts"</p>
-        </div>
+    </section>
 
     <section id="skills">
-        <div class="container">
-            <h2><span class="code-accent">def</span> skills():</h2>
-            <div class="skills-grid">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">02 —</span>
+                    <h2>Capabilities</h2>
+                </div>
+                <p class="section-note">A working stack chosen for what it lets me ship — and for what it lets me teach.</p>
+            </div>
+            <div class="skills-grid reveal">
                 <div class="skill-card">
-                    <h4>Programming & Development</h4>
+                    <h3>Programming &amp; Development</h3>
                     <ul>
-                        <li>Java (primary language)</li>
+                        <li>Java — primary language</li>
                         <li>SQL and database design</li>
                         <li>Python for data analysis</li>
                         <li>Web development fundamentals</li>
@@ -1180,708 +1067,306 @@
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h4>AI & Machine Learning</h4>
+                    <h3>AI &amp; Machine Learning</h3>
                     <ul>
                         <li>Generative AI applications</li>
                         <li>Prompt engineering and AI workflows</li>
                         <li>Data engineering concepts</li>
                         <li>AI-powered educational tools</li>
-                        <li>Understanding of ML fundamentals</li>
+                        <li>ML fundamentals</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h4>Content Creation</h4>
+                    <h3>Content &amp; Pedagogy</h3>
                     <ul>
                         <li>YouTube channel development</li>
                         <li>Educational video production</li>
-                        <li>Graphics design and visual communication</li>
+                        <li>Graphics and visual communication</li>
                         <li>Video editing and post-production</li>
                         <li>Curriculum design for online learning</li>
                     </ul>
                 </div>
                 <div class="skill-card">
-                    <h4>Recognition & Foundations</h4>
+                    <h3>Foundations</h3>
                     <ul>
                         <li>3rd Place, National Mathematics Olympiad (Ethiopia)</li>
-                        <li>Dean's List, Multiple Semesters</li>
-                        <li>Problem decomposition under resource constraints</li>
-                        <li>Mathematical reasoning as stabilization tool</li>
-                        <li>Pedagogical architecture for transfer, not retention</li>
+                        <li>Dean's List, multiple semesters</li>
+                        <li>Building under resource constraints</li>
+                        <li>Mathematical reasoning as a stabilizing tool</li>
+                        <li>Designing for transfer, not retention</li>
                     </ul>
                 </div>
             </div>
         </div>
-    </section>        <div class="thought-trail">
-            <p>"Problems that take years to solve aren't failing to resolve—they're just hard"</p>
-        </div>
+    </section>
 
-    <section id="projects">
-        <div class="container">
-            <h2><span class="code-accent">class</span> Projects <span class="code-accent">{</span></h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Educational Platform for Ethiopian Students</h3>
-                        <div class="project-meta">
-                            <span class="tag">EdTech</span>
-                            <span class="tag">Web Development</span>
-                            <span class="tag">Content Design</span>
-                        </div>
-                        <p>
-                            <strong>Problem:</strong> High school students in Ethiopia lack access to structured, high-quality learning resources tailored to their curriculum and learning pace.
-                        </p>
-                        <p>
-                            <strong>Solution:</strong> Designed and prototyped a learning platform focused on Grade 12 students preparing for university. The platform includes organized lesson notebooks, practice problems, and interactive explanations for subjects like mathematics and English.
-                        </p>
-                        <p>
-                            <strong>Tools:</strong> Conceptual design, curriculum structuring, content creation, user experience mapping.
-                        </p>
-                        <p>
-                            <strong>Status:</strong> Built. Not launched. Turns out great content without trust networks just sits there. Learning that the hard way.
-                        </p>
-                        <div class="decision-trail">
-                            <div class="decision-item">
-                                <div class="decision-label">What I built</div>
-                                <p style="font-size: 14px; color: var(--color-text-secondary);">Three subjects, done right. Curriculum-aligned but deeper than school requirements. Local-first (Ethiopia) instead of trying to be global from day one. Quality floor I won't compromise on.</p>
-                            </div>
-                            <div class="decision-item">
-                                <div class="decision-label">What I refused</div>
-                                <p style="font-size: 14px; color: var(--color-text-secondary);">Gamification that rewards showing up instead of understanding. Social features that optimize for viral spread. Marketplace dynamics that push quantity. Basically everything that would've made it easier to grow but worse at actually teaching.</p>
-                            </div>
-                            <div class="decision-item">
-                                <div class="decision-label">What I learned</div>
-                                <p style="font-size: 14px; color: var(--color-text-secondary);">Being pedagogically correct doesn't matter if nobody shows up. Students trust other students more than content creators. Built the right thing, wrong order—should've built trust infrastructure first, content second.</p>
-                            </div>
-                            <div class="decision-item">
-                                <div class="decision-label">What I'm fixing</div>
-                                <p style="font-size: 14px; color: var(--color-text-secondary);">Ship to 10 real students first. Actually watch where they get confused instead of guessing. Build AI tutoring into the foundation. Stop building features nobody asked for.</p>
-                            </div>
-                        </div>
-                        <div class="reality-content">
-                            <strong>The part that hurts:</strong> Everything I built was pedagogically sound. The sequencing works. The depth is there. Students who try it learn better. But almost nobody tries it because I forgot that adoption isn't about quality—it's about trust. And you can't build trust with a product sitting on a server. Still learning this lesson, slowly and expensively.
-                        </div>
-                    </div>
+    <section class="projects" id="projects">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">03 —</span>
+                    <h2>Selected Work</h2>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>AI Tutoring System — Socratic Architecture</h3>
-                        <div class="project-meta">
-                            <span class="tag">AI Ethics</span>
-                            <span class="tag">Pedagogy</span>
-                            <span class="tag">Question Design</span>
-                        </div>
-                        <p>
-                            <strong>Constraint:</strong> AI that gives answers makes students dependent. AI that asks questions can make them think.
-                        </p>
-                        <p>
-                            <strong>Approach:</strong> Built a conversational system that responds to student questions with progressively guiding questions, not direct answers. The system detects conceptual gaps and constructs question sequences that lead students toward understanding through their own reasoning.
-                        </p>
-                        <p>
-                            <strong>Ethical boundary:</strong> Refuses to complete homework. Refuses to give final answers. Only guides toward student-generated solutions.
-                        </p>
-                        <p>
-                            <strong>How it actually works:</strong> Students get frustrated at first (they want answers, not questions). Then something shifts—they start solving things they couldn't before. Slower than just giving answers, yeah. But they remember it six months later, which matters more.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Educational Content — Conceptual Reconstruction</h3>
-                        <div class="project-meta">
-                            <span class="tag">Explanation</span>
-                            <span class="tag">Cognitive Load</span>
-                            <span class="tag">Transfer</span>
-                        </div>
-                        <p>
-                            <strong>Design principle:</strong> Most educational content optimizes for retention. I optimize for reconstruction—can the student rebuild the concept from scratch after watching?
-                        </p>
-                        <p>
-                            <strong>Method:</strong> No inspirational hooks. No narrative dramatization. Each video isolates one concept, breaks it into minimal components, then rebuilds it with the student. Mathematics, logic, AI principles, ethics—all treated as structures that can be understood through careful assembly.
-                        </p>
-                        <p>
-                            <strong>Standard:</strong> If explanation requires metaphor, understanding is incomplete. Simplification is acceptable. Imprecision is not. Content ships when it meets this threshold, not when timelines suggest.
-                        </p>
-                        <p>
-                            <strong>Status:</strong> Production system built. Content developing. Publishing pace determined by quality floor, not posting schedule. Deliberate over frequent.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-content">
-                        <h3>Data Analysis Projects</h3>
-                        <div class="project-meta">
-                            <span class="tag">Data Science</span>
-                            <span class="tag">SQL</span>
-                            <span class="tag">Python</span>
-                        </div>
-                        <p>
-                            <strong>Focus:</strong> Building technical foundations in data engineering and analysis to support education-focused projects and future AI implementations.
-                        </p>
-                        <p>
-                            <strong>Work:</strong> Completed coursework and projects in SQL database design, data manipulation, and Python-based data analysis. Applied these skills to analyze student performance patterns and learning outcomes.
-                        </p>
-                        <p>
-                            <strong>Tools:</strong> SQL, Python, data visualization libraries, statistical analysis methods.
-                        </p>
-                        <p>
-                            <strong>Outcome:</strong> Developed strong foundation for building data-driven educational tools and understanding how students interact with learning systems.
-                        </p>
-                    </div>
-                </div>
+                <p class="section-note">Four threads of work, each documented with what I built, what I refused, and what it cost me to learn.</p>
             </div>
-        </div>
-    </section>        <div class="thought-trail">
-            <p>"Teaching is mostly just not rescuing people when they're confused"</p>
-        </div>
 
-    <section id="content">
-        <div class="container">
-            <h2><span class="code-accent">export</span> Content & Teaching</h2>
-            <p class="intro-text">
-                Teaching isn't really about explaining well—though that helps. It's building environments where struggle becomes productive instead of just frustrating. Minimal distractions, transparent structure, permission to fail without social penalty. Then mostly you just wait. Don't rescue people the second they look confused. Let the discomfort do its job. The actual learning happens in that silence after you've explained something and before they get it, not during your explanation. That's where brains rewire themselves. Your job is to not interrupt that process.
-            </p>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <h4>Educational Content Creation</h4>
-                    <p>
-                        Developing YouTube content that explains complex topics in mathematics, logic, AI, and critical thinking. The goal is not just to teach facts, but to help students develop problem-solving frameworks they can apply across domains.
-                    </p>
+            <article class="project reveal">
+                <div class="project-num">01</div>
+                <div>
+                    <div class="project-tags">
+                        <span class="tag">EdTech</span>
+                        <span class="tag">Web Development</span>
+                        <span class="tag">Content Design</span>
+                    </div>
+                    <h3>Educational Platform for Ethiopian Students</h3>
+                    <div class="project-meta">Status — Built, pre-launch · Audience — Grade 12 students, Ethiopia</div>
+                    <div class="project-body">
+                        <div>
+                            <p><strong>The problem.</strong> High school students in Ethiopia lack access to structured, high-quality learning resources tailored to their curriculum and pace.</p>
+                            <p><strong>The build.</strong> A learning platform for Grade 12 students preparing for university — organized lesson notebooks, practice problems, and interactive explanations in mathematics and English. Curriculum-aligned but deliberately deeper than school requirements. Local-first rather than global-from-day-one.</p>
+                        </div>
+                        <div>
+                            <p><strong>What I refused.</strong> Gamification that rewards showing up instead of understanding. Social features that optimize for viral spread. Marketplace dynamics that push quantity over quality.</p>
+                            <p><strong>What I learned.</strong> Being pedagogically correct doesn't matter if nobody shows up. Students trust other students more than content creators. I built the right thing in the wrong order — trust infrastructure should have come first, content second.</p>
+                        </div>
+                    </div>
+                    <div class="project-note">
+                        <strong>What I'm fixing:</strong> Ship to 10 real students first. Watch where they actually get confused instead of guessing. Build AI tutoring into the foundation. Stop building features nobody asked for.
+                    </div>
                 </div>
-                <div class="timeline-item">
-                    <h4>Tutoring (Math & English)</h4>
-                    <p>
-                        No answers until you've actually tried. Not "stared at it for 30 seconds then gave up"—like genuinely tried different approaches. And we don't move forward until you can explain what we just covered back to me without glancing at notes. Builds capability slowly. Confidence shows up later as a side effect. I'm not here to make you feel smart during our hour together. I'm here to make sure you can still solve this problem three months from now when I'm not sitting next to you.
-                    </p>
+            </article>
+
+            <article class="project reveal">
+                <div class="project-num">02</div>
+                <div>
+                    <div class="project-tags">
+                        <span class="tag">AI Ethics</span>
+                        <span class="tag">Pedagogy</span>
+                        <span class="tag">Question Design</span>
+                    </div>
+                    <h3>AI Tutoring System — Socratic Architecture</h3>
+                    <div class="project-meta">Constraint — AI that gives answers creates dependency; AI that asks questions creates thinking</div>
+                    <div class="project-body">
+                        <div>
+                            <p><strong>The approach.</strong> A conversational system that responds to student questions with progressively guiding questions instead of direct answers. It detects conceptual gaps and constructs question sequences that lead students toward understanding through their own reasoning.</p>
+                            <p><strong>The ethical boundary.</strong> It refuses to complete homework. It refuses to give final answers. It only guides toward student-generated solutions.</p>
+                        </div>
+                        <div>
+                            <p><strong>How it actually works.</strong> Students get frustrated at first — they want answers, not questions. Then something shifts: they start solving things they couldn't before. Slower than just giving answers, yes. But they remember it six months later, which matters more.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="timeline-item">
-                    <h4>Learning Resources</h4>
-                    <p>
-                        Creating structured notebooks and study guides for high school students covering algebra, functions, calculus, and university application writing. Materials designed for self-paced learning and long-term retention.
-                    </p>
+            </article>
+
+            <article class="project reveal">
+                <div class="project-num">03</div>
+                <div>
+                    <div class="project-tags">
+                        <span class="tag">Explanation</span>
+                        <span class="tag">Cognitive Load</span>
+                        <span class="tag">Transfer</span>
+                    </div>
+                    <h3>Educational Content — Conceptual Reconstruction</h3>
+                    <div class="project-meta">Status — Production system built · Publishing pace set by quality floor, not schedule</div>
+                    <div class="project-body">
+                        <div>
+                            <p><strong>Design principle.</strong> Most educational content optimizes for retention. I optimize for reconstruction — can the student rebuild the concept from scratch after watching?</p>
+                            <p><strong>Method.</strong> No inspirational hooks, no narrative dramatization. Each video isolates one concept, breaks it into minimal components, then rebuilds it with the student. Mathematics, logic, AI principles, ethics — all treated as structures understood through careful assembly.</p>
+                        </div>
+                        <div>
+                            <p><strong>The standard.</strong> If an explanation requires metaphor, understanding is incomplete. Simplification is acceptable; imprecision is not. Content ships when it meets this threshold, not when timelines suggest.</p>
+                        </div>
+                    </div>
                 </div>
+            </article>
+
+            <article class="project reveal">
+                <div class="project-num">04</div>
+                <div>
+                    <div class="project-tags">
+                        <span class="tag">Data Science</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Python</span>
+                    </div>
+                    <h3>Data Analysis Projects</h3>
+                    <div class="project-meta">Focus — Foundations for education-focused tools and future AI systems</div>
+                    <div class="project-body">
+                        <div>
+                            <p><strong>The work.</strong> Coursework and projects in SQL database design, data manipulation, and Python-based analysis — applied to student performance patterns and learning outcomes.</p>
+                        </div>
+                        <div>
+                            <p><strong>The outcome.</strong> A working foundation for data-driven educational tools and for understanding how students actually interact with learning systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="teaching">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">04 —</span>
+                    <h2>Teaching &amp; Content</h2>
+                </div>
+                <p class="section-note">Teaching isn't explaining well — it's building environments where struggle becomes productive.</p>
             </div>
-            <div style="margin-top: 48px;">
+            <div class="teach-grid">
+                <div class="teach-intro reveal">
+                    <p>
+                        Minimal distractions. Transparent structure. Permission to fail without social penalty. Then mostly you wait. The actual learning happens in the silence after you've explained something and before they get it — that's where brains rewire themselves. My job is to not interrupt that process.
+                    </p>
+                    <p>
+                        For tutoring: no answers until you've genuinely tried different approaches — not stared at a problem for thirty seconds and given up. And we don't move forward until you can explain what we covered back to me without glancing at notes. I'm not here to make you feel smart during our hour together. I'm here to make sure you can still solve this problem three months from now when I'm not sitting next to you.
+                    </p>
+                </div>
+                <ul class="teach-list reveal">
+                    <li>
+                        <h4>Educational Content Creation</h4>
+                        <p>YouTube content explaining mathematics, logic, AI, and critical thinking — building problem-solving frameworks students can apply across domains, not just facts to retain.</p>
+                    </li>
+                    <li>
+                        <h4>Tutoring — Mathematics &amp; English</h4>
+                        <p>Structured sessions built on retrieval and explanation. Capability grows slowly; confidence shows up later as a side effect.</p>
+                    </li>
+                    <li>
+                        <h4>Learning Resources</h4>
+                        <p>Structured notebooks and study guides for high school students — algebra, functions, calculus, and university application writing — designed for self-paced learning and long-term retention.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="focus-areas reveal">
                 <h3>Content Focus Areas</h3>
-                <ul class="content-list">
-                    <li><strong>Logic:</strong> Argument structure. Fallacy detection. Proof construction. No handwaving.</li>
-                    <li><strong>Mathematics:</strong> Conceptual foundations. Why methods work, not just application. Understanding that survives context shift.</li>
-                    <li><strong>AI Systems:</strong> Actual mechanisms. Capability boundaries. Ethical constraints that don't move.</li>
-                    <li><strong>Metacognition:</strong> How learning actually works. Difference between exposure and retention. Between familiarity and transferable understanding.</li>
+                <ul>
+                    <li><strong>Logic:</strong> Argument structure, fallacy detection, proof construction. No handwaving.</li>
+                    <li><strong>Mathematics:</strong> Conceptual foundations — why methods work, not just how to apply them.</li>
+                    <li><strong>AI Systems:</strong> Actual mechanisms, capability boundaries, ethical constraints that don't move.</li>
+                    <li><strong>Metacognition:</strong> How learning works — exposure vs. retention, familiarity vs. transferable understanding.</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <div class="thought-trail">
-        <p>"The future belongs to those who build it thoughtfully."</p>
-    </div>
-
     <section id="vision">
-        <div class="container">
-            <h2><span class="code-accent">async</span> Vision & Goals</h2>
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">05 —</span>
+                    <h2>Vision &amp; Direction</h2>
+                </div>
+                <p class="section-note">Most ed-tech optimizes for vanity metrics. I'm building for transfer.</p>
+            </div>
             <div class="vision-grid">
-                <div class="vision-card">
-                    <h3>Short-Term (1-2 Years)</h3>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Complete computer science degree with focus on AI and data systems</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Launch and grow YouTube education channel to 10,000+ subscribers</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Build and deploy first full-scale educational platform</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Contribute to open-source education technology projects</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Develop expertise in generative AI applications for learning</li>
+                <div class="vision-card reveal">
+                    <h3>Next 1–2 Years</h3>
+                    <ul>
+                        <li>Complete CS degree, focused on AI and data systems</li>
+                        <li>Grow the YouTube education channel to 10,000+ subscribers</li>
+                        <li>Build and deploy the first full-scale educational platform</li>
+                        <li>Contribute to open-source education technology</li>
+                        <li>Deepen expertise in generative AI for learning</li>
                     </ul>
                 </div>
-                <div class="vision-card">
-                    <h3>Long-Term (3-5 Years)</h3>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Found an education technology startup focused on emerging markets</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Create AI-powered tools that make personalized learning accessible at scale</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Build sustainable income through educational products and content</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Pursue graduate studies in AI or education technology</li>
-                        <li style="padding: 8px 0; color: var(--color-text-secondary);">▹ Impact 100,000+ students through platforms and content</li>
+                <div class="vision-card reveal">
+                    <h3>3–5 Years</h3>
+                    <ul>
+                        <li>Found an ed-tech startup for emerging markets</li>
+                        <li>AI-powered tools that make personalized learning accessible at scale</li>
+                        <li>Sustainable income through educational products and content</li>
+                        <li>Graduate study in AI or education technology</li>
+                        <li>Reach 100,000+ students through platforms and content</li>
                     </ul>
                 </div>
             </div>
-            <div style="margin-top: 48px;">
-                <h3>What Drives Me</h3>
-                <p class="intro-text">
-                    Most ed-tech optimizes for vanity metrics: engagement, completion rates, minutes spent on platform. All useless. I'm building for transfer—can someone solve a problem they've never seen before, months after using your system? Completely different goal, completely different architecture. Grows slower, teaches better. Harder to get funding for, easier to defend.
+            <div class="principles reveal">
+                <p>
+                    The question with AI in education isn't whether it can scale access — that's solved. It's whether we can build systems that preserve what makes human teaching work: diagnosing exactly where a student's mental model breaks, asking the specific question that unsticks them, and holding space while their brain does the messy work of reorganizing around a new concept. Technology should amplify that diagnostic precision, not automate it away with generic responses.
                 </p>
-                <p class="intro-text">
-                    The question with AI in education isn't "can it scale access" (obviously yes, that's solved). It's whether we can build systems that preserve what makes human teaching actually work: diagnosing exactly where someone's mental model breaks, asking the specific question that unsticks them, holding space while their brain does the messy work of reorganizing around a new concept. Technology should amplify that diagnostic precision, not try to automate it away with generic responses.
-                </p>
-                <p class="intro-text">
-                    Long-term bet: infrastructure over individual products. Systems other educators can fork and modify for their context. Where structure enables exploration instead of constraining it. Where high standards open doors because expectations are transparent from day one, not closed because they're arbitrary gatekeeping. This takes years to build correctly. Most funding models optimize for quarters not years. Still trying to figure out how to make that math work without compromising on what matters.
+                <p>
+                    My long-term bet is infrastructure over individual products — systems other educators can fork and adapt to their own context, where structure enables exploration instead of constraining it, and where high standards open doors because expectations are transparent from day one. This takes years to build correctly. Most funding models optimize for quarters, not years. I'm still working out how to make that math work without compromising on what matters.
                 </p>
             </div>
         </div>
     </section>
 
-    <div class="breathing-space"></div>
-
-    <section class="time-unlock" id="timeUnlock">
-        <div class="container">
-            <h2 style="text-align: center; margin-bottom: 24px;"><span class="code-accent">//</span> To Future Collaborators</h2>
-            <div class="intro-text" style="margin: 0 auto; max-width: 700px;">
-                <p>
-                    If you're still reading you either have unusual attention span or you're procrastinating something important. Either way, hello.
-                </p>
-                <p>
-                    Not trying to "disrupt" education. Trying to build things that keep working when WiFi cuts out, when funding disappears, when infrastructure fails in ways you didn't plan for. Design for scarcity first, abundance later. What survives worst-case conditions tends to work fine in normal ones. The reverse isn't true.
-                </p>
-                <p>
-                    Working hypothesis: you can systematize understanding without mechanizing it. Structure can enable instead of constrain if you build it carefully. AI can amplify human judgment instead of replacing it with pattern matching. I'm testing these by actually building and watching people use them, not just theorizing in blog posts.
-                </p>
-                <p>
-                    If you think in systems not features, value accuracy over looking impressive, can stomach timelines measured in years not quarters—let's talk. Looking for people comfortable with slow solutions to problems that matter. The kind most organizations talk about valuing but don't actually have patience for when it's time to show quarterly growth.
-                </p>
+    <section class="contact" id="contact">
+        <div class="wrap">
+            <span class="eyebrow reveal">06 — Contact</span>
+            <h2 class="reveal">The best technology is the kind you stop noticing.</h2>
+            <p class="lede reveal">You only think about it when it breaks. If you're building in education, AI, or infrastructure-constrained systems — let's talk.</p>
+            <div class="contact-links reveal">
+                <a href="mailto:itzshewit@gmail.com" class="btn">Send Email</a>
+                <a href="https://www.linkedin.com/in/shewit-gebreegziabher-1345822b6/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/itzshewit" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
-            <div class="silent-recommendations">
-                <h3 style="text-align: center; margin-bottom: 32px; color: var(--color-text-primary);">Observations</h3>
-                <div class="recommendation-item">
-                    "Acts fast, thinks slow. Both matter."
-                </div>
-                <div class="recommendation-item">
-                    "Knows the difference between busy and productive."
-                </div>
-                <div class="recommendation-item">
-                    "Asks questions that make you realize you didn't actually understand."
-                </div>
-                <div class="recommendation-item">
-                    "Makes things simpler without making them wrong."
-                </div>
-                <div class="recommendation-item">
-                    "Teaches like building a bridge—if it can't hold weight, it's not done."
-                </div>
+            <div class="contact-details reveal">
+                <a href="mailto:itzshewit@gmail.com">itzshewit@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+251972165322">+251 972 165 322</a><br>
+                Addis Ababa, Ethiopia
             </div>
+            <p class="contact-open reveal">Open to — research on learning systems · ed-tech that cares about pedagogy · long-term projects · work that doesn't confuse moving fast with moving well</p>
         </div>
     </section>
-
-    <div class="breathing-space"></div>
-
-    <section id="contact">
-        <div class="container">
-            <div class="closing-thought">
-                <p>
-                    The best technology is the kind you stop noticing.
-                </p>
-                <p style="font-size: 16px; color: var(--color-text-secondary);">
-                    You only think about it when it breaks.
-                </p>
-            </div>
-            <div class="quiet-contact">
-                <p style="margin-bottom: 16px;">If you'd like to talk:</p>
-                <div class="contact-links">
-                    <a href="mailto:itzshewit@gmail.com" class="btn">Send Email</a>
-                    <a href="https://www.linkedin.com/in/shewit-gebreegziabher-1345822b6/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://github.com/itzshewit" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-                <p style="margin-top: 32px; color: var(--color-text-secondary); font-size: 15px;">
-                    <span class="code-accent">📧</span> itzshewit@gmail.com <span style="margin: 0 16px;">•</span> <span class="code-accent">📱</span> +251 972 165 322
-                </p>
-                <p style="margin-top: 24px; color: var(--color-text-muted); font-size: 14px;">
-                    Open to: Research on learning systems • EdTech that actually cares about pedagogy • Long-term projects • Work that doesn't confuse moving fast with moving well
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <div class="focus-overlay" id="focusOverlay"></div>
-
-    <div class="reality-toggle" id="realityToggle">
-        <input type="checkbox" id="realityMode" class="reality-checkbox">
-        <label for="realityMode" class="reality-label">
-            <span class="reality-switch"></span>
-            Reality Mode
-        </label>
-    </div>
-
-    <div class="signals-layer" id="signalsLayer">
-        <div class="signal-badge">Clarity</div>
-        <div class="signal-badge">Leverage</div>
-        <div class="signal-badge">Long-term Thinking</div>
-        <div class="signal-badge">Fairness</div>
-        <div class="signal-badge">Learning Speed</div>
-    </div>
-
-    <div class="versions-panel" id="versionsPanel">
-        <h4 style="font-size: 13px; margin-bottom: 12px; color: var(--color-accent);">Versions</h4>
-        <div class="version-item">v1 — Curious student</div>
-        <div class="version-item">v2 — Builder</div>
-        <div class="version-item">v3 — Educator</div>
-        <div class="version-item active">v4 — What's forming now</div>
-    </div>
-
-    <div class="mindset-panel" id="mindsetPanel">
-        <h4 style="font-size: 14px; margin-bottom: 8px; color: var(--color-accent);">Thinking Mode</h4>
-        <div class="mindset-toggle">
-            <button class="mindset-btn active" data-mode="logic">Logic</button>
-            <button class="mindset-btn" data-mode="creative">Creative</button>
-            <button class="mindset-btn" data-mode="impact">Impact</button>
-        </div>
-        <div class="mindset-content" id="mindsetContent">
-            Breaking complex problems into clear, solvable components.
-        </div>
-    </div>
 
     <footer>
-        <div class="container">
-            <p><span class="code-accent">console.log(</span>"&copy; 2026 Shewit Gebreegziabher."<span class="code-accent">)</span></p>
+        <div class="wrap">
+            <p>© 2026 Shewit Gebreegziabher. All rights reserved.</p>
+            <a href="#top" class="top-link">Back to top ↑</a>
         </div>
     </footer>
 
     <script>
-        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('nav a[href^="#"]');
-        const thoughtTrails = document.querySelectorAll('.thought-trail');
-        const animateTexts = document.querySelectorAll('.animate-text');
+        const nav = document.getElementById('nav');
         const progressBar = document.getElementById('progressBar');
-        const nav = document.querySelector('nav');
-        const mindsetPanel = document.getElementById('mindsetPanel');
-        const scrollHint = document.getElementById('scrollHint');
-        const realityToggle = document.getElementById('realityToggle');
-        const signalsLayer = document.getElementById('signalsLayer');
-        const versionsPanel = document.getElementById('versionsPanel');
-        const timeUnlock = document.getElementById('timeUnlock');
-        let lastScroll = 0;
-        let timeOnSite = 0;
-        let lastScrollTime = Date.now();
-        let scrollSpeed = 0;
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const sections = document.querySelectorAll('section[id], header[id]');
+        const navAnchors = document.querySelectorAll('.nav-links a');
 
-        setInterval(() => {
-            timeOnSite++;
-            if (timeOnSite >= 45 && !timeUnlock.classList.contains('unlocked')) {
-                timeUnlock.classList.add('unlocked');
-            }
-        }, 1000);
+        // Scroll progress + nav border
+        function onScroll() {
+            const y = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+            nav.classList.toggle('scrolled', y > 20);
 
-        function updateProgressBar() {
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = window.pageYOffset;
-            const progress = (scrolled / scrollHeight) * 100;
-            progressBar.style.width = progress + '%';
-        }
-
-        function revealOnScroll() {
-            sections.forEach(section => {
-                const sectionTop = section.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                if (sectionTop < windowHeight * 0.75) {
-                    section.classList.add('visible');
-                }
-            });
-
-            thoughtTrails.forEach(trail => {
-                const trailTop = trail.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                if (trailTop < windowHeight * 0.8) {
-                    trail.classList.add('visible');
-                }
-            });
-
-            animateTexts.forEach(text => {
-                const textTop = text.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                if (textTop < windowHeight * 0.85) {
-                    text.classList.add('visible');
-                }
-            });
-        }
-
-        function updateParallax() {
-            const scrolled = window.pageYOffset;
-            document.querySelectorAll('.parallax-bg').forEach(bg => {
-                bg.style.transform = `translateY(${scrolled * 0.3}px)`;
-            });
-        }
-
-        function updateFloatingElements() {
-            const scrolled = window.pageYOffset;
-            document.querySelectorAll('.floating-context').forEach((element, index) => {
-                const speed = 0.1 + (index * 0.02);
-                element.style.transform = `translateY(${scrolled * speed}px)`;
-            });
-        }
-
-        function handleNavVisibility() {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > lastScroll && currentScroll > 100) {
-                nav.classList.add('nav-hidden');
-            } else {
-                nav.classList.remove('nav-hidden');
-            }
-            
-            lastScroll = currentScroll;
-        }
-
-        function updateMoodDesign() {
-            const scrolled = window.pageYOffset;
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercentage = scrolled / scrollHeight;
-
-            if (scrollPercentage > 0.5) {
-                document.body.classList.add('deep-scroll');
-            } else {
-                document.body.classList.remove('deep-scroll');
-            }
-        }
-
-        function showMindsetPanel() {
-            const scrolled = window.pageYOffset;
-            if (scrolled > 800) {
-                mindsetPanel.classList.add('visible');
-                realityToggle.classList.add('visible');
-                versionsPanel.classList.add('visible');
-            } else {
-                mindsetPanel.classList.remove('visible');
-                realityToggle.classList.remove('visible');
-                versionsPanel.classList.remove('visible');
-            }
-        }
-
-        function handleScrollSpeed() {
-            const now = Date.now();
-            const currentScroll = window.pageYOffset;
-            const scrollDelta = Math.abs(currentScroll - lastScroll);
-            const timeDelta = now - lastScrollTime;
-            scrollSpeed = scrollDelta / timeDelta;
-
-            const depthContent = document.querySelectorAll('.depth-content');
-            
-            if (scrollSpeed < 0.5) {
-                depthContent.forEach(content => {
-                    content.classList.add('revealed');
-                });
-            } else {
-                depthContent.forEach(content => {
-                    content.classList.remove('revealed');
-                });
-            }
-
-            lastScrollTime = now;
-        }
-
-        function updateSignalsLayer() {
-            const scrolled = window.pageYOffset;
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercentage = scrolled / scrollHeight;
-
-            if (scrollPercentage > 0.2 && scrollPercentage < 0.9) {
-                signalsLayer.classList.add('visible');
-            } else {
-                signalsLayer.classList.remove('visible');
-            }
-        }
-
-        function hideScrollHint() {
-            const scrolled = window.pageYOffset;
-            if (scrolled > 100) {
-                scrollHint.classList.remove('visible');
-            } else {
-                scrollHint.classList.add('visible');
-            }
-        }
-
-        window.addEventListener('scroll', () => {
-            updateProgressBar();
-            revealOnScroll();
-            updateParallax();
-            updateFloatingElements();
-            handleNavVisibility();
-            updateMoodDesign();
-            showMindsetPanel();
-            hideScrollHint();
-            handleScrollSpeed();
-            updateSignalsLayer();
-
+            // Active section
             let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (window.pageYOffset >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
+            sections.forEach(s => {
+                if (s.getBoundingClientRect().top <= 140) current = s.getAttribute('id');
             });
-
-            navLinks.forEach(link => {
-                link.style.color = '';
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.style.color = 'var(--color-accent)';
-                }
-            });
-        });
-
-        revealOnScroll();
-        scrollHint.classList.add('visible');
-
-        // Mobile menu toggle
-        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        function toggleMobileMenu() {
-            navMenu.classList.toggle('mobile-active');
-            const isExpanded = navMenu.classList.contains('mobile-active');
-            mobileMenuToggle.setAttribute('aria-expanded', isExpanded);
-        }
-
-        if (mobileMenuToggle) {
-            mobileMenuToggle.addEventListener('click', toggleMobileMenu);
-            mobileMenuToggle.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleMobileMenu();
-                }
+            navAnchors.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
             });
         }
 
-        // Close mobile menu when clicking nav links
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    navMenu.classList.remove('mobile-active');
-                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Reveal on scroll
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    revealObserver.unobserve(e.target);
                 }
             });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Mobile menu
+        menuToggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', open);
         });
 
-        // Close mobile menu on outside click
-        document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768 && 
-                !nav.contains(e.target) && 
-                navMenu.classList.contains('mobile-active')) {
-                navMenu.classList.remove('mobile-active');
-                mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // Lazy load improvements
-        if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        if (img.dataset.src) {
-                            img.src = img.dataset.src;
-                            img.classList.add('loading-state');
-                            imageObserver.unobserve(img);
-                        }
-                    }
-                });
-            });
-
-            document.querySelectorAll('img[data-src]').forEach(img => {
-                imageObserver.observe(img);
-            });
-        }
-
-        // Keyboard navigation improvements
-        document.querySelectorAll('a, button').forEach(element => {
-            element.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    element.click();
-                }
-            });
-        });
-
-        // Performance optimization: Debounce scroll events
-        function debounce(func, wait) {
-            let timeout;
-            return function executedFunction(...args) {
-                const later = () => {
-                    clearTimeout(timeout);
-                    func(...args);
-                };
-                clearTimeout(timeout);
-                timeout = setTimeout(later, wait);
-            };
-        }
-
-        const optimizedScroll = debounce(() => {
-            updateProgressBar();
-            revealOnScroll();
-            updateParallax();
-            updateFloatingElements();
-            handleNavVisibility();
-            updateMoodDesign();
-            showMindsetPanel();
-            hideScrollHint();
-            handleScrollSpeed();
-            updateSignalsLayer();
-
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (window.pageYOffset >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.style.color = '';
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.style.color = 'var(--color-accent)';
-                }
-            });
-        }, 10);
-
-        window.addEventListener('scroll', optimizedScroll, { passive: true });
-
-        const projectCards = document.querySelectorAll('.project-card');
-        const focusOverlay = document.getElementById('focusOverlay');
-
-        projectCards.forEach(card => {
-            card.addEventListener('click', function() {
-                if (this.classList.contains('focused')) {
-                    this.classList.remove('focused');
-                    focusOverlay.classList.remove('active');
-                } else {
-                    projectCards.forEach(c => c.classList.remove('focused'));
-                    this.classList.add('focused');
-                    focusOverlay.classList.add('active');
-                }
-            });
-        });
-
-        focusOverlay.addEventListener('click', function() {
-            projectCards.forEach(c => c.classList.remove('focused'));
-            this.classList.remove('active');
-        });
-
-        const mindsetBtns = document.querySelectorAll('.mindset-btn');
-        const mindsetContent = document.getElementById('mindsetContent');
-
-        const mindsetData = {
-            logic: "Breaking complex problems into clear, solvable components.",
-            creative: "Exploring unconventional connections between education and technology.",
-            impact: "Designing solutions that scale access and empower learners."
-        };
-
-        mindsetBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                mindsetBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                const mode = this.getAttribute('data-mode');
-                mindsetContent.textContent = mindsetData[mode];
-            });
-        });
+        navAnchors.forEach(a => a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }));
     </script>
 </body>
 </html>
