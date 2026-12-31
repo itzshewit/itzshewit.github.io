@@ -2606,8 +2606,7 @@
             data.set('topic', topic.value);
             data.set('message', msg.value.trim());
             data.set('_subject', `[Portfolio] ${topic.value} — ${name.value.trim()}`);
-            data.set('_replyto', email.value.trim());
-            data.set('_template', 'box');
+            data.set('_gotcha', hp.value);
 
             const mailtoFallback = () => {
                 const subject = encodeURIComponent(`[Portfolio] ${topic.value} — ${name.value.trim()}`);
@@ -2617,7 +2616,7 @@
                 window.location.href = `mailto:itzshewit@gmail.com?subject=${subject}&body=${body}`;
             };
 
-            fetch('https://formsubmit.co/ajax/itzshewit@gmail.com', {
+            fetch('https://flowform.to/itzshewit@gmail.com', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'Accept': 'application/json' },
                 body: data
