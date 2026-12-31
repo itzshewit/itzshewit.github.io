@@ -1831,7 +1831,7 @@
                         <li><span class="k">Role</span><span class="v">App Developer — Luwa Academy</span></li>
                         <li><span class="k">Education</span><span class="v">B.Sc. Computer Science — self-directed study (expected 2027)</span></li>
                         <li><span class="k">Looking for</span><span class="v">Remote internships, junior roles, contract work</span></li>
-                        <li><span class="k">Languages</span><span class="v">Amharic (native) · English (C1 / TOEFL iBT)</span></li>
+                        <li><span class="k">Languages</span><span class="v">Amharic (native) · Tigrinya (native) · English (C1 / TOEFL iBT)</span></li>
                         <li><span class="k">Availability</span><span class="v">Immediate — remote, international</span></li>
                     </ul>
                 </div>
@@ -2352,7 +2352,7 @@
 
             <form class="contact-form reveal" id="contactForm" novalidate>
                 <h3>Send a message</h3>
-                <p class="fs-sub">This opens your email client with the message pre-filled — nothing is stored on this site.</p>
+                <p class="fs-sub">Sent directly to itzshewit@gmail.com — nothing is stored on this site.</p>
                 <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
                 <div class="field">
                     <label for="f-name">Name *</label>
@@ -2384,7 +2384,7 @@
                     <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
                 </div>
                 <button type="submit" class="btn primary" style="width:100%; justify-content:center;">
-                    Send via Email
+                    Send Message
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                 </button>
             </form>
@@ -2600,17 +2600,42 @@
             }
 
             submitting = true;
-            const subject = encodeURIComponent(`[Portfolio] ${topic.value} — ${name.value.trim()}`);
-            const body = encodeURIComponent(
-                `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nTopic: ${topic.value}\n\n${msg.value.trim()}\n\n— sent via itzshewit.github.io`
-            );
-            window.location.href = `mailto:itzshewit@gmail.com?subject=${subject}&body=${body}`;
+            const data = new URLSearchParams();
+            data.set('name', name.value.trim());
+            data.set('email', email.value.trim());
+            data.set('topic', topic.value);
+            data.set('message', msg.value.trim());
+            data.set('_subject', `[Portfolio] ${topic.value} — ${name.value.trim()}`);
+            data.set('_replyto', email.value.trim());
+            data.set('_template', 'box');
 
-            statusEl.className = 'form-status ok';
-            statusEl.textContent = 'Opening your email client… If nothing happened, email itzshewit@gmail.com directly.';
-            statusEl.style.display = 'block';
+            const mailtoFallback = () => {
+                const subject = encodeURIComponent(`[Portfolio] ${topic.value} — ${name.value.trim()}`);
+                const body = encodeURIComponent(
+                    `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nTopic: ${topic.value}\n\n${msg.value.trim()}\n\n— sent via itzshewit.github.io`
+                );
+                window.location.href = `mailto:itzshewit@gmail.com?subject=${subject}&body=${body}`;
+            };
 
-            setTimeout(() => { submitting = false; }, 3000);
+            fetch('https://formsubmit.co/ajax/itzshewit@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'Accept': 'application/json' },
+                body: data
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('send failed');
+                statusEl.className = 'form-status ok';
+                statusEl.textContent = 'Message sent — I\'ll get back to you soon.';
+                statusEl.style.display = 'block';
+                form.reset();
+            })
+            .catch(() => {
+                mailtoFallback();
+                statusEl.className = 'form-status ok';
+                statusEl.textContent = 'Opening your email client… If nothing happened, email itzshewit@gmail.com directly.';
+                statusEl.style.display = 'block';
+            })
+            .finally(() => { setTimeout(() => { submitting = false; }, 3000); });
         });
 
         // Clear error state on input
